@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save this job</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <form id="save-form" class="popup" autocomplete="off">
+    <h1>Save this job</h1>
+
+    <label>Company
+      <input id="p-company" type="text" required placeholder="e.g. Stripe" />
+    </label>
+    <label>Role
+      <input id="p-role" type="text" required placeholder="e.g. Data Engineer" />
+    </label>
+    <label>Job link
+      <input id="p-url" type="url" placeholder="https://" />
+    </label>
+
+    <div class="row">
+      <label>Source
+        <select id="p-source"></select>
+      </label>
+      <label>Status
+        <select id="p-status"></select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Save</button>
+      <button id="open-tracker" class="secondary" type="button">Open tracker</button>
+    </div>
+    <p id="message" class="message" role="status"></p>
+  </form>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* Colours and form styles shared by the new tab page and the popup. */
+
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1b2230;
+  --muted: #667085;
+  --border: #e1e6ef;
+  --accent: #3556d8;
+  --accent-text: #ffffff;
+  --warn-bg: #fff3dc;
+  --warn-text: #8a5300;
+  --applied-bg: #e4ecff;
+  --applied-text: #2443b5;
+  --interview-bg: #efe4ff;
+  --interview-text: #6b2fc2;
+  --offer-bg: #dcf5e6;
+  --offer-text: #17703d;
+  --rejected-bg: #eceef2;
+  --rejected-text: #5b6472;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151c;
+    --card: #1a1f29;
+    --text: #e8ecf4;
+    --muted: #97a1b5;
+    --border: #2a3140;
+    --accent: #6f8cff;
+    --accent-text: #0e1220;
+    --warn-bg: #3a2d12;
+    --warn-text: #ffc566;
+    --applied-bg: #1e2c55;
+    --applied-text: #a9bcff;
+    --interview-bg: #35235a;
+    --interview-text: #d0b3ff;
+    --offer-bg: #14382a;
+    --offer-text: #7fe0aa;
+    --rejected-bg: #262b36;
+    --rejected-text: #a6afc0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Status colours, used on the status dropdown */
+[data-status="Applied"] {
+  background: var(--applied-bg);
+  color: var(--applied-text);
+}
+[data-status="Interview"] {
+  background: var(--interview-bg);
+  color: var(--interview-text);
+}
+[data-status="Offer"] {
+  background: var(--offer-bg);
+  color: var(--offer-text);
+}
+[data-status="Rejected"] {
+  background: var(--rejected-bg);
+  color: var(--rejected-text);
+}

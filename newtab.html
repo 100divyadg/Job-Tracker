@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1>Job tracker</h1>
+        <p id="today" class="subtitle"></p>
+      </div>
+      <button id="export-csv" class="secondary" type="button">Export CSV</button>
+    </header>
+
+    <!-- Summary numbers, filled in by newtab.js -->
+    <section id="stats" class="stats" aria-label="Summary"></section>
+
+    <!-- Quick add: use this for applications sent by email or any other way -->
+    <form id="add-form" class="card add-form" autocomplete="off">
+      <label>Company
+        <input id="f-company" name="company" type="text" required placeholder="e.g. Stripe" />
+      </label>
+      <label>Role
+        <input id="f-role" name="role" type="text" required placeholder="e.g. Data Engineer" />
+      </label>
+      <label>Source
+        <select id="f-source" name="source"></select>
+      </label>
+      <label>Job link (optional)
+        <input id="f-url" name="url" type="url" placeholder="https://" />
+      </label>
+      <label>Date applied
+        <input id="f-date" name="date" type="date" required />
+      </label>
+      <button type="submit">Add application</button>
+    </form>
+
+    <nav id="filters" class="filters" aria-label="Filter applications"></nav>
+
+    <section class="card table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Source</th>
+              <th>Applied</th>
+              <th>Status</th>
+              <th>Follow up</th>
+              <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="apps-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
